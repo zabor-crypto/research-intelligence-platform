@@ -27,12 +27,20 @@ After installation, run one complete mock workflow in an isolated test workspace
 PYTHONPATH=src PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 python -m pytest tests/test_cli.py::test_full_mvp_flow -q -p no:cacheprovider
 ```
 
-The test ingests the included examples, generates and ranks hypotheses, verifies
-rejected ideas stay out of candidate exports, and writes a handoff specification.
-It uses no API keys or market dataset and runs no economic backtest. Inspect
-[the test](tests/test_cli.py), then [the architecture](docs/01_architecture.md)
-and [the public process gates](src/research_process/). A valid specification is
-an input to later research, not evidence that a strategy works.
+1. Read [the example source](examples/sample_manual_source.md) to see the
+   rules and assumptions available at intake.
+2. Follow [the offline test](tests/test_cli.py). It checks that text-derived
+   thresholds survive export and that a rejected hypothesis cannot produce a
+   backtest specification.
+3. Compare the [sample specification](examples/sample_backtest_spec.md) with
+   [the handoff contract](docs/07_backtest_handoff_contract.md). The receiving
+   workflow gets a hypothesis ID, feature definitions, execution assumptions,
+   a validation plan and explicit rejection criteria.
+
+The demo ends at the exported specification. A separate research workflow
+implements and tests it. The offline test requires neither an API key nor
+market data. The [architecture](docs/01_architecture.md) and
+[public process gates](src/research_process/) describe the broader workflow.
 
 ## Pipeline
 
